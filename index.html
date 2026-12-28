@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advent Calendar Invite Message Generator — Advent With Friends Box</title>
+  <meta name="description" content="Create ready-to-send invite messages, door contribution tips, and sharing checklists for 12-day and 24-day digital advent calendars." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://adventwithfriendsbox.github.io/" />
+  <style>
+    :root { --bg:#faf6f2; --card:#fff; --ink:#241c18; --muted:#685b53; --accent:#7f2940; --line:#e4d9cf; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    main { max-width:800px; margin:0 auto; padding:36px 20px 64px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.65rem,4vw,2.2rem); color:var(--accent); }
+    p.lead { margin:0 0 22px; color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin:16px 0; }
+    label { display:block; font-weight:600; margin-bottom:6px; font-size:0.95rem; }
+    select, input[type="text"] { width:100%; max-width:340px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:0.95rem; margin-bottom:12px; }
+    textarea { width:100%; min-height:125px; padding:12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:0.95rem; background:#fcfaf8; color:var(--ink); }
+    button { margin-top:10px; background:var(--accent); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; }
+    a { color:var(--accent); font-weight:600; }
+    ul { padding-left:20px; }
+    li { margin:7px 0; }
+    footer { margin-top:34px; font-size:0.9rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Advent Calendar Invite Message Generator</h1>
+    <p class="lead">Draft clean, copy-ready group invitations for collaborative boxes built on <a href="https://adventwithfriendsbox.com/">Advent With Friends Box</a>.</p>
+
+    <section class="card">
+      <label for="tone">Choose Invite Tone</label>
+      <select id="tone">
+        <option value="friends">Friends Group Chat (Casual)</option>
+        <option value="family">Family Holiday Box (Warm)</option>
+        <option value="newyear">Countdown to 2027 Crew</option>
+        <option value="coworker">Remote Team / Coworkers</option>
+      </select>
+      <label for="code">Optional 10-Character Box Code</label>
+      <input id="code" type="text" placeholder="e.g. WINTER2026" maxlength="20" />
+      <label for="out">Ready-to-Send Message</label>
+      <textarea id="out" readonly>Hey everyone! I spun up a free digital advent calendar for our group—no signup needed. Pick a door and secretly drop in a note, Polaroid photo, song link, or fun voucher using box code WINTER2026 before unlock day!</textarea>
+      <button type="button" id="copy">Copy Invite Text</button>
+      <span id="status" style="margin-left:10px;font-size:0.9rem;color:#2e5e4e;"></span>
+    </section>
+
+    <section class="card">
+      <h2>Supported Countdown Studios</h2>
+      <ul>
+        <li><strong>Friends Mode:</strong> Launch a collaborative 12- or 24-day box with the free <a href="https://adventwithfriendsbox.com/">online advent calendar maker</a>—share via link, QR poster, 9:16 Story graphic, or 10-character code.</li>
+        <li><strong>Couples / Velvet Rose Mode:</strong> Hand-craft every door privately inside the <a href="https://adventwithfriendsbox.com/couples">digital advent calendar for couples</a> studio.</li>
+        <li><strong>12-Day Holiday Edition:</strong> Start a compact <a href="https://adventwithfriendsbox.com/12-days-of-christmas">12 days of christmas countdown</a> filled with shared memories.</li>
+        <li><strong>New Year Group Box:</strong> Collect year-end recaps and wishes with the <a href="https://adventwithfriendsbox.com/countdown-2027">countdown to 2027 with friends</a> template.</li>
+        <li><strong>Year-Round Wishes:</strong> Celebrate friends anytime using the <a href="https://adventwithfriendsbox.com/birthday-cake">interactive birthday cake maker</a>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Quick Privacy &amp; Sharing Tips</h2>
+      <ul>
+        <li>Always share the <strong>contributor invite code</strong> in group chat and keep the <strong>creator management link</strong> private.</li>
+        <li>Avoid posting real private street addresses, phone numbers, or sensitive screenshots inside door notes.</li>
+        <li>Core box creation, door editing, and sharing are completely free with zero signup required; optional one-time Gold Seals upgrades are available without subscriptions.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Official web app: <a href="https://adventwithfriendsbox.com/">https://adventwithfriendsbox.com</a> — Independent companion utility published by Advent With Friends Box Team (service@adventwithfriendsbox.com).
+    </footer>
+  </main>
+  <script>
+    const TEMPLATES = {
+      friends: (c) => `Hey everyone! I spun up a free digital advent calendar for our group—no signup needed. Pick a door and secretly drop in a note, Polaroid photo, song link, or fun voucher${c} before unlock day!`,
+      family: (c) => `Hi family! We have a shared holiday countdown box this year—no app or account required. Open the link and fill a door with a favorite memory, photo, or family coupon${c}.`,
+      newyear: (c) => `Let's wrap up the year together! I started a 12-day Countdown to 2027 box. Sneak in one favorite photo, song, or 2027 wish${c} and we'll unlock them day by day!`,
+      coworker: (c) => `Team holiday countdown is live (no account needed). Claim a door and drop a quick shout-out, GIF/video link, or coffee coupon${c} so we can celebrate together!`
+    };
+    const tone = document.getElementById("tone");
+    const code = document.getElementById("code");
+    const out = document.getElementById("out");
+    const status = document.getElementById("status");
+    function update() {
+      const val = code.value.trim();
+      out.value = TEMPLATES[tone.value](val ? ` using box code ${val}` : "");
+      status.textContent = "";
+    }
+    tone.addEventListener("change", update);
+    code.addEventListener("input", update);
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(out.value);
+        status.textContent = "Copied!";
+      } catch {
+        out.select();
+        document.execCommand("copy");
+        status.textContent = "Copied!";
+      }
+    });
+  </script>
+</body>
+</html>

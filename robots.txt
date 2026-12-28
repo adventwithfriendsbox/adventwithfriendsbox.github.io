@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adventwithfriendsbox.github.io/sitemap.xml
